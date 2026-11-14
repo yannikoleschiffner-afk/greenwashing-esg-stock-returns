@@ -1,4 +1,4 @@
-# Talk vs. Walk: Greenwashing, ESG Ratings and Stock Returns
+# Greenwashing, ESG Ratings and Stock Returns
 
 Group project (team of four) for *BMF5324 AI and Statistics for Financial Decision-Making* at the National University of Singapore (Oct 2026).
 
