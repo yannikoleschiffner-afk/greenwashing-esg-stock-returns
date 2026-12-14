@@ -1,4 +1,4 @@
-"""FinBERT scoring - the main Talk measure.
+"""FinBERT scoring: the first of the two Talk measures (see lm.py for the second).
 
 Two models by Huang, Wang & Yang (2023, Contemporary Accounting Research):
   * yiyanghkust/finbert-esg  : Environmental / Social / Governance / None

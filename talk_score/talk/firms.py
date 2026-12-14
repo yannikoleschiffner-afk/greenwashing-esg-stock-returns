@@ -2,12 +2,13 @@
 
 Universe (all firms in the S&P 500 at any year-end 2010-2024, including firms
 that later left the index):
-  * Preferred: the group's Datastream list (one row per firm and year-end,
-    e.g. historical constituent lists such as LS&PCOMP1215 for Dec 2015). Using the
-    same list as the return data guarantees the datasets merge.
-  * Fallback: `universe_from_github` builds the same firm-year list from the
-    public fja05680/sp500 ticker history. It has tickers only (no names), so
-    more firms end up in the manual review file.
+  * A firm list from a data vendor (one row per firm and year-end, e.g.
+    Datastream's historical constituent lists such as LS&PCOMP1215 for Dec
+    2015). Using the same list as the return data guarantees the datasets merge.
+  * Public alternative (used for data/talk_scores.csv): `universe_from_github`
+    builds the firm-year list from the public fja05680/sp500 ticker history.
+    The history has tickers only; names and CIKs are added from Wikipedia's
+    "List of S&P 500 companies" when that page is passed in.
 
 Sample rule: firm-year (i, t) is in the sample if firm i was in the S&P 500 on
 31 December of year t, the last day before the return year t+1 starts.

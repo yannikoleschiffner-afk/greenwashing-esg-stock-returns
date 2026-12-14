@@ -1,0 +1,4 @@
+# FinBERT scoring only (`score --method finbert`); preinstalled on Colab.
+# The tests do not need these: they use stand-in classifiers.
+transformers>=4.36
+torch>=2.0

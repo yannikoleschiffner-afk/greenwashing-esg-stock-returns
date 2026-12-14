@@ -1,4 +1,4 @@
-"""Loughran-McDonald (LM) dictionary scoring - the robustness Talk measure.
+"""Loughran-McDonald (LM) dictionary scoring: the second of the two Talk measures.
 
 Download the LM Master Dictionary CSV from
 https://sraf.nd.edu/loughranmcdonald-master-dictionary/ (free for academic use)

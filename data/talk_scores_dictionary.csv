@@ -1,0 +1,20 @@
+column,description,unit,source
+firm_id,Firm identifier: the ticker in the public S&P 500 history (identical to ticker in this file),,fja05680/sp500 index history
+ticker,Stock ticker as listed in the S&P 500 history on 31 December of year t,,fja05680/sp500 index history
+name,"Company name for the ticker (the latest name, not necessarily the name in year t); empty for 22 tickers (155 rows) without a name",,Wikipedia 'List of S&P 500 companies'
+cik,"SEC company identifier (CIK) matched to the ticker, whose 10-Ks are scored (for a reused ticker it can be the later holder's, as for Q in 2010)",,SEC EDGAR
+year,Fiscal year of the 10-K (year t): the calendar year in which the fiscal year ends; year-ends in January or 1-7 February count as the previous year,year,SEC EDGAR (period of report)
+return_year,Year of the return to match (t+1),year,project
+industry,"Fama-French 12 industry from the filer's SEC SIC code (NoDur, Durbl, Manuf, Enrgy, Chems, BusEq, Telcm, Utils, Shops, Hlth, Money, Other); the peer group for the three percentile columns",,SEC EDGAR (SIC code)
+talk_score,"FinBERT Talk percentile: talk_raw ranked within year x industry, (rank - 1)/(n - 1) x 100, ties share the average rank; ranked on primary share classes only (duplicate_share_class = False), secondary classes carry their company's value",0-100,project
+talk_score_lm,"Loughran-McDonald Talk percentile, ranked in the same way as talk_score (the raw LM share is not included in this file)",0-100,project
+talk_score_combined,"Average of the FinBERT and Loughran-McDonald percentiles, ranked again within year x industry. Computed before rounding, so re-ranking the rounded talk_score and talk_score_lm reproduces it only approximately (the order differs only between firms whose rounded averages are within 0.005)",0-100,project
+talk_raw,"FinBERT Talk share: sentences in Items 1, 1A and 7 that FinBERT-ESG labels environmental and FinBERT-tone labels positive, divided by all sentences (= env_share x env_pos_share)",share 0-1,"10-K text, FinBERT"
+env_share,"Sentences labelled environmental by FinBERT-ESG, divided by all sentences",share 0-1,"10-K text, FinBERT"
+env_pos_share,"Of the environmental sentences, the share FinBERT-tone labels positive; empty when the 10-K has no environmental sentence",share 0-1,"10-K text, FinBERT"
+n_sentences,"Sentences in Items 1, 1A and 7 with at least five words and at least 50% letters (the denominator of the shares)",count,10-K text
+filing_date,Date the 10-K was filed,date,SEC EDGAR
+fulltext_used,"True = no Item 1/1A headings were found (annual-report layouts), so the full 10-K text was scored",True/False,project
+item7_missing,"True = no MD&A was found under Item 7, under its own heading or in Exhibit 13",True/False,project
+late_filer,True = 10-K filed more than 90 days after the period of report recorded on EDGAR (12 rows; not checked by hand and not used in the analysis),True/False,SEC EDGAR
+duplicate_share_class,"True = second listing of a company already in the list that year, with the same CIK and 10-K: a second share class (e.g. GOOGL next to GOOG) or a ticker that appears twice after a rename (KORS next to CPRI). Same Talk values as the first listing; drop in a regression",True/False,project
